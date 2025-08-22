@@ -318,6 +318,12 @@ func WebSchema() (s map[string]*schema.Schema) {
 			Default:     false,
 			Description: "enable / disable http2 for web service",
 		},
+		"cors_enabled": {
+			Type:        schema.TypeBool,
+			Optional:    true,
+			Default:     false,
+			Description: "enable / disable cors for web service",
+		},
 	}
 	return
 }
@@ -543,6 +549,7 @@ func expandWebAttributes(d *schema.ResourceData) (attributes service.Attributes,
 		FrontendAddresses: expandWebFrontendAddresses(d),
 		HostTagSelector:   hostTagSelector,
 		DisablePrivateDns: d.Get("disable_private_dns").(bool),
+		CorsEnabled:       d.Get("cors_enabled").(bool),
 	}
 	return
 }

@@ -95,6 +95,7 @@ type Attributes struct {
 	// deprecated: Addresses
 	Addresses         []string `json:"addresses,omitempty" toml:"addresses"`
 	DisablePrivateDns bool     `json:"disable_private_dns"`
+	CorsEnabled       bool     `json:"cors_enabled" toml:"cors_enabled"`
 }
 type FrontendAddress struct {
 	CIDR string `json:"cidr" toml:"cidr"`
